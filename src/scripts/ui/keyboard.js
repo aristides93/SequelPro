@@ -89,6 +89,7 @@ var SHORTCUTS = [
     { id:'lib',       name:'Biblioteca',                 keys:['Alt','S'], sub:'La abre o la cierra' },
     { id:'settings',  name:'Configuraciones',            keys:['Alt','X'], sub:'Las abre o las cierra' },
     { id:'board',     name:'Diapasón',                   keys:['Ctrl','Alt','G'], sub:'Lo muestra o lo oculta' },
+    { id:'keys',      name:'Teclado',                    keys:['Ctrl','Alt','T'], sub:'Lo muestra o lo oculta' },
     { id:'scales',    name:'Escalas',                    keys:['Alt','E'], sub:'Las activa o desactiva' },
     { id:'keysList',  name:'Atajos de teclado',          keys:['Ctrl','Alt','H'], sub:'Abre o cierra esta lista' },
     { id:'upload',    name:'Cargar archivo',              keys:['Ctrl','O'] }
@@ -161,12 +162,13 @@ function toggleKeysList(){
 function handleHotkeys(e){
   if (e.isComposing) return false;
   var t = e.target, c = e.code, rep = e.repeat;
-  /* Ctrl + Alt (⌘ + ⌥ en Mac): diapasón y lista de atajos */
+  /* Ctrl + Alt (⌘ + ⌥ en Mac): diapasón, teclado y lista de atajos */
   if ((e.ctrlKey || e.metaKey) && e.altKey && !e.shiftKey){
-    if (c !== 'KeyG' && c !== 'KeyH') return false;
+    if (c !== 'KeyG' && c !== 'KeyT' && c !== 'KeyH') return false;
     e.preventDefault();
     if (rep) return true;
     if (c === 'KeyG'){ setBoardShown(!boardShown()); focusScore(); }
+    else if (c === 'KeyT'){ setKeysShown(!keysShown()); focusScore(); }
     else toggleKeysList();
     return true;
   }

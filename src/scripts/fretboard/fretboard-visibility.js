@@ -20,6 +20,30 @@ function setBoardShown(on, auto){
   el.boardSwitch.setAttribute('aria-checked', on ? 'true' : 'false');
   if (on){ alignBoard(); refreshFret(true); }     /* mientras estuvo oculto no se actualizó */
   else if (!el.scalesPanel.hidden) closeMenus();   /* sin diapasón, el menú de Escalas no tiene a qué estar pegado */
+  if (on && !auto && keysShown()) setKeysShown(false);    /* el diapasón y el teclado no se muestran a la vez */
+}
+/* ---------- teclado: mostrar / ocultar (no puede estar activo junto con el diapasón) ---------- */
+function keysShown(){ return document.documentElement.dataset.keys === 'on'; }
+function setKeysShown(on){
+  document.documentElement.dataset.keys = on ? 'on' : 'off';
+  saveSetting('lgp-keys', on ? 'on' : 'off');
+  el.keysSwitch.setAttribute('aria-checked', on ? 'true' : 'false');
+  if (on && boardShown()) setBoardShown(false);
+  if (on) refreshPianoKeys(true);     /* mientras estuvo oculto no se actualizó */
+}
+var KEYS_POS = ['bottom', 'top'];
+function setKeysPos(name){
+  if (KEYS_POS.indexOf(name) < 0) name = 'bottom';
+  document.documentElement.dataset.keysPos = name;
+  saveSetting('lgp-keys-pos', name);
+  syncRadios(el.keysPosList, 'data-keys-pos-opt', name);
+}
+var RAIL_COLORS = ['red', 'yellow', 'green', 'blue', 'pink', 'black'];
+function setRailColor(name){
+  if (RAIL_COLORS.indexOf(name) < 0) name = 'red';
+  document.documentElement.dataset.railColor = name;
+  saveSetting('lgp-rail-color', name);
+  syncRadios(el.railColorList, 'data-rail-opt', name);
 }
 function setBoardTheme(name){
   if (BOARD_THEMES.indexOf(name) < 0) name = 'light';
@@ -54,6 +78,12 @@ function setNoteColor(name){
 function bindBoardSettings(){
   el.boardSwitch.setAttribute('aria-checked', boardShown() ? 'true' : 'false');
   el.boardSwitch.addEventListener('click', function(){ setBoardShown(!boardShown()); });
+  el.keysSwitch.setAttribute('aria-checked', keysShown() ? 'true' : 'false');
+  el.keysSwitch.addEventListener('click', function(){ setKeysShown(!keysShown()); });
+  syncRadios(el.keysPosList, 'data-keys-pos-opt', document.documentElement.dataset.keysPos === 'top' ? 'top' : 'bottom');
+  bindRadios(el.keysPosList, 'data-keys-pos-opt', setKeysPos);
+  syncRadios(el.railColorList, 'data-rail-opt', RAIL_COLORS.indexOf(document.documentElement.dataset.railColor) >= 0 ? document.documentElement.dataset.railColor : 'red');
+  bindRadios(el.railColorList, 'data-rail-opt', setRailColor);
   syncRadios(el.boardPosList, 'data-pos-opt', document.documentElement.dataset.boardPos === 'top' ? 'top' : 'bottom');
   bindRadios(el.boardPosList, 'data-pos-opt', setBoardPos);
   syncRadios(el.boardThemeList, 'data-board-opt', BOARD_THEMES.indexOf(document.documentElement.dataset.boardTheme) >= 0 ? document.documentElement.dataset.boardTheme : 'light');

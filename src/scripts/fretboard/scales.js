@@ -301,8 +301,9 @@ function barPositions(bar){
 }
 
 /* Marca en rojo lo que suena en la posición actual de la pista visible y, en blanco con texto rojo,
-   el resto de las notas de ese compás. */
+   el resto de las notas de ese compás. Si el teclado está activo en vez del diapasón, marca ahí la tecla de la nota activa (piano.js). */
 function refreshFret(force, tick){
+  if (typeof refreshPianoKeys === 'function') refreshPianoKeys(force, tick);
   if (!boardShown()) return;
   if (!S.api || !S.score || !FB.stringed){ if (!FB.stringed) return; showMarkers([]); return; }
   var cache = S.api.tickCache;

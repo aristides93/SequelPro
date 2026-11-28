@@ -180,13 +180,14 @@ html[data-board-theme="brown"] .ithumb{
   --fb-sh-thick:.32;
   --fb-sh-thin:.56;
 }
-/* diapasón arriba: justo después de la barra de herramientas (por defecto va abajo) */
-html[data-board-pos="top"] .fretboard{order:1;padding:16px 0 12px;box-shadow:0 1px 0 var(--line)}
-html[data-board-pos="top"] .stage{order:2}
-html[data-board-pos="top"] .pill{bottom:24px}
-/* diapasón oculto: la partitura ocupa ese espacio y el aviso baja */
-html[data-board="off"] .fretboard{display:none}
-html[data-board="off"] .pill{bottom:24px}
+/* diapasón arriba: justo después de la barra de herramientas (por defecto va abajo). Solo aplica con el diapasón visible (con el teclado activo, ver su propia posición en piano.css) */
+html[data-board="on"][data-board-pos="top"] .fretboard{order:1;padding:16px 0 12px;box-shadow:0 1px 0 var(--line)}
+html[data-board="on"][data-board-pos="top"] .stage{order:2}
+html[data-board="on"][data-board-pos="top"] .pill{bottom:24px}
+/* diapasón y teclado ocultos: la partitura ocupa ese espacio y el aviso baja */
+html[data-board="off"][data-keys="off"] .pill{bottom:24px}
+/* con el teclado abajo (posición propia, ver piano.css), el aviso deja el espacio del teclado en vez del diapasón */
+html[data-keys="on"] .pill{bottom:calc(var(--bh6) + 44px + var(--sc-title-h))}
 .mk{
   display:grid;
   place-items:center;

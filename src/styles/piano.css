@@ -1,0 +1,111 @@
+/* ---------- Teclado (piano, 7 octavas) ---------- */
+/* A todo el ancho (sin el máximo de la hoja) y con fondo siempre oscuro, sin importar la apariencia (Light/Mix/Dark) activa. */
+.keyboard-card{
+  position:relative;
+  width:100%;
+  background:#0D1017;
+  padding:14px 14px 6px;
+  overflow-x:auto;
+  overflow-y:hidden;
+  touch-action:manipulation;
+}
+/* el padding de la barra (arriba y abajo de la tarjeta) también debe verse oscuro con el teclado activo */
+html[data-keys="on"] .fretboard{background:#0D1017}
+.piano{position:relative;height:var(--bh6);min-width:calc(49 * 28px);display:flex;flex-direction:column}
+/* banda superior a todo lo ancho, encima de las teclas (color elegible en Configuraciones) */
+html,html[data-rail-color="red"]{--rail-dark:#B23F35;--rail-light:#EA5346}
+html[data-rail-color="yellow"]{--rail-dark:#B18B24;--rail-light:#E9B72F}
+html[data-rail-color="green"]{--rail-dark:#2E8144;--rail-light:#3CAA59}
+html[data-rail-color="blue"]{--rail-dark:#1B479C;--rail-light:#235ECD}
+html[data-rail-color="pink"]{--rail-dark:#AE40B2;--rail-light:#E554EA}
+html[data-rail-color="black"]{--rail-dark:#232327;--rail-light:#2E2E33}
+.pk-rail{
+  position:relative;
+  z-index:1;
+  flex:0 0 11px;
+  border-radius:4px 4px 0 0;
+  background:linear-gradient(to bottom,var(--rail-dark) 0%,var(--rail-dark) 38%,var(--rail-light) 38%,var(--rail-light) 100%);
+  box-shadow:0 6px 0 rgba(0,0,0,.28);
+}
+.pk-keys{position:relative;flex:1 1 auto}
+.pk-white{position:absolute;inset:0;display:flex;gap:2px}
+.pk-w{
+  position:relative;
+  flex:1 1 0;
+  min-width:0;
+  background:#080A0E;                 /* sombra sólida de la base de la tecla */
+  border-radius:0 0 5px 5px;
+}
+.pk-w::before{
+  content:'';
+  position:absolute;
+  left:0;right:0;top:0;
+  height:calc(100% - 10px);
+  background:linear-gradient(to bottom,#F2F0EA 0%,#EBE8E1 10%,#EBE8E1 100%);
+  border-radius:0 0 5px 5px;
+  box-shadow:
+    0 1px 0 rgba(0,0,0,.5) inset,
+    inset 2px 0 0 #B3B0AB,
+    inset -2px 0 0 #F7F6F4;
+}
+/* nota activa: una capa roja translúcida encima de la tecla, con la misma forma que ella */
+.pk-w::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  border-radius:0 0 5px 5px;
+  background:rgba(234,83,70,0);
+  pointer-events:none;
+}
+.pk-w.pk-active::after{background:rgba(234,83,70,.64)}
+.pk-dot{
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:11px;
+  height:11px;
+  margin:-5.5px 0 0 -5.5px;
+  border-radius:50%;
+  border:1.6px solid #2E2E33;
+  pointer-events:none;
+}
+.pk-black{position:absolute;left:0;right:0;top:0;height:60%;pointer-events:none}
+.pk-b{
+  position:absolute;
+  top:0;
+  height:100%;
+  width:calc(100% / 49 * .62);
+  transform:translateX(-50%);
+  background:linear-gradient(to bottom,#1F1F21 0%,#707070 82%,#A1A1A1 86%,#2E2E33 90%,#2E2E33 100%);
+  border:2px solid #0D1017;
+  border-top:none;
+  border-radius:0 0 3px 3px;
+}
+.pk-b::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  border-radius:0 0 3px 3px;
+  background:rgba(234,83,70,0);
+  pointer-events:none;
+}
+.pk-b.pk-active::after{background:rgba(234,83,70,.64)}
+/* teclado oculto: el diapasón ocupa ese espacio; si los dos están apagados, toda la barra se oculta */
+html[data-keys="off"] .keyboard-card{display:none}
+html[data-board="off"] .fretboard-card{display:none}
+html[data-board="off"][data-keys="off"] .fretboard{display:none}
+/* con el teclado activo, la afinación y el nombre de la escala (propios del diapasón) no se muestran */
+html[data-keys="on"] .fret-tuning,
+html[data-keys="on"] .scale-title{display:none}
+/* teclado arriba: posición propia, independiente de la del diapasón */
+html[data-keys="on"][data-keys-pos="top"] .fretboard{order:1;padding:16px 0 12px;box-shadow:0 1px 0 var(--line)}
+html[data-keys="on"][data-keys-pos="top"] .stage{order:2}
+html[data-keys="on"][data-keys-pos="top"] .pill{bottom:24px}
+/* muestras de color para «Color de la banda superior» */
+.railthumb{height:34px;border-radius:6px;box-shadow:0 0 0 1px rgba(128,138,160,.4)}
+.railthumb-red{background:#EA5346}
+.railthumb-yellow{background:#E9B72F}
+.railthumb-green{background:#3CAA59}
+.railthumb-blue{background:#235ECD}
+.railthumb-pink{background:#E554EA}
+.railthumb-black{background:#2E2E33}

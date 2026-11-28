@@ -104,7 +104,9 @@ kbd{
   .divider{display:none}
   html[data-sheet-mode] .at-viewport{padding:14px 8px 80px}      /* en teléfono el margen es el mismo con Compacta y con Ancho Completo */
   .pill{bottom:calc(var(--bh) + 44px + var(--sc-title-h) + var(--bar-h, 0px))}
-  html[data-board-pos="top"] .pill,html[data-board="off"] .pill{bottom:calc(24px + var(--bar-h, 0px))}
+  html[data-board="on"][data-board-pos="top"] .pill,html[data-board="off"][data-keys="off"] .pill{bottom:calc(24px + var(--bar-h, 0px))}
+  html[data-keys="on"] .pill{bottom:calc(var(--bh6) + 44px + var(--sc-title-h) + var(--bar-h, 0px))}
+  html[data-keys="on"][data-keys-pos="top"] .pill{bottom:calc(24px + var(--bar-h, 0px))}
   /* menú de Incremento de velocidad: al centro de la pantalla, a todo el ancho (con el mismo margen), como la Biblioteca; el resto se atenúa */
   .panel.loop-panel{position:fixed;left:12px;right:12px;top:50%;bottom:auto;width:auto;min-width:0;transform:translateY(-50%);box-shadow:0 0 0 100vmax rgba(10,14,24,.42),var(--sh-pop)}
   .loop-panel .ramp-ctl{width:min(152px,46vw)}

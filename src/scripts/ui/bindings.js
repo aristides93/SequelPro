@@ -185,6 +185,7 @@ function bindUi(){
 
 S.theme = THEMES.indexOf(document.documentElement.dataset.theme) >= 0 ? document.documentElement.dataset.theme : 'light';
 buildFretboard();
+buildPiano();
 alignBoard();
 window.addEventListener('resize', alignBoard);
 if (window.ResizeObserver){ var roAlign = new ResizeObserver(alignBoard); roAlign.observe(el.sheet); roAlign.observe(el.viewport); }
