@@ -12,11 +12,14 @@ v=get("lgp-keys");d.dataset.keys=v==="on"?"on":"off";
 if(d.dataset.keys==="on")d.dataset.board="off";
 v=get("lgp-board-pos");d.dataset.boardPos=v==="top"?"top":"bottom";
 v=get("lgp-keys-pos");d.dataset.keysPos=v==="top"?"top":"bottom";
-v=get("lgp-rail-color");d.dataset.railColor=(v==="yellow"||v==="green"||v==="blue"||v==="pink"||v==="black")?v:"red";
+v=get("lgp-rail-color");d.dataset.railColor=(v==="yellow"||v==="green"||v==="blue"||v==="pink"||v==="celeste"||v==="black")?v:"red";
 v=get("lgp-sheet-mode");d.dataset.sheetMode=v==="compact"?"compact":"full";
 v=get("lgp-inlay");d.dataset.inlay=/^(none|dot|diamond|ring|rect|trap|tri)$/.test(v)?v:"diamond";
 v=get("lgp-lib-str");d.dataset.libStr=v==="off"?"off":"on";
 v=get("lgp-note-color");d.dataset.noteColor=(v==="red"||v==="yellow"||v==="green"||v==="pink")?v:"blue";
+v=get("lgp-keys-theme");d.dataset.keysTheme=v==="beige"?"beige":"white";
+v=get("lgp-keys-note-color");d.dataset.keysNoteColor=(v==="yellow"||v==="green"||v==="blue"||v==="pink"||v==="celeste"||v==="red")?v:"rainbow";
+v=get("lgp-keys-names");d.dataset.keysNames=v==="off"?"off":"on";
 })()</script>
 <title>Lector de Guitar Pro</title>
 <link rel="stylesheet" href="src/styles/base.css">
@@ -318,6 +321,7 @@ v=get("lgp-note-color");d.dataset.noteColor=(v==="red"||v==="yellow"||v==="green
     <p class="board-note" id="boardNote" hidden>Esta pista no es de cuerdas, así que no hay una posición que mostrar en el diapasón.</p>
   </div>
  </div>
+ <div class="pk-scale-title" id="pkScaleTitle" aria-hidden="true" hidden></div>
  <div class="keyboard-card" id="keyboardCard">
   <div class="piano" id="piano" role="img" aria-label="Teclado de piano, 7 octavas">
     <div class="pk-rail" aria-hidden="true"></div>
@@ -375,7 +379,7 @@ v=get("lgp-note-color");d.dataset.noteColor=(v==="red"||v==="yellow"||v==="green
       </button>
       <div class="drawer-title-text">
         <h2 id="settingsTitle">Configuraciones</h2>
-        <span class="drawer-version">SequelPro v1.1</span>
+        <span class="drawer-version">SequelPro v1.2</span>
       </div>
     </div>
     <button class="icon-btn" id="settingsClose" type="button" aria-label="Cerrar configuración">
@@ -577,6 +581,10 @@ v=get("lgp-note-color");d.dataset.noteColor=(v==="red"||v==="yellow"||v==="green
               <span class="tick" aria-hidden="true"></span>
             </button>
           </div>
+          <div class="set-row later">
+            <span><span class="set-row-title" id="keysNamesSwitchLabel">Ver nombre de notas</span><span class="set-row-sub">Muestra el nombre de cada nota activa sobre su tecla</span></span>
+            <button class="switch" id="keysNamesSwitch" type="button" role="switch" aria-checked="true" aria-labelledby="keysNamesSwitchLabel"></button>
+          </div>
           <p class="set-label later" id="railColorLabel">Color de la banda superior</p>
           <div class="theme-list" id="railColorList" role="radiogroup" aria-labelledby="railColorLabel">
             <button class="theme-opt compact" type="button" role="radio" aria-checked="true" data-rail-opt="red" tabindex="0">
@@ -604,9 +612,65 @@ v=get("lgp-note-color");d.dataset.noteColor=(v==="red"||v==="yellow"||v==="green
               <span class="theme-name">Rosa</span>
               <span class="tick" aria-hidden="true"></span>
             </button>
+            <button class="theme-opt compact" type="button" role="radio" aria-checked="false" data-rail-opt="celeste" tabindex="-1">
+              <span class="railthumb railthumb-celeste" aria-hidden="true"></span>
+              <span class="theme-name">Celeste</span>
+              <span class="tick" aria-hidden="true"></span>
+            </button>
             <button class="theme-opt compact" type="button" role="radio" aria-checked="false" data-rail-opt="black" tabindex="-1">
               <span class="railthumb railthumb-black" aria-hidden="true"></span>
               <span class="theme-name">Negro</span>
+              <span class="tick" aria-hidden="true"></span>
+            </button>
+          </div>
+          <p class="set-label later" id="keysThemeLabel">Apariencia de teclas</p>
+          <div class="theme-list" id="keysThemeList" role="radiogroup" aria-labelledby="keysThemeLabel">
+            <button class="theme-opt compact" type="button" role="radio" aria-checked="true" data-keys-theme-opt="white" tabindex="0">
+              <span class="keysthumb keysthumb-white" aria-hidden="true"><i class="w"></i><i class="b"></i></span>
+              <span class="theme-name">Blanco</span>
+              <span class="tick" aria-hidden="true"></span>
+            </button>
+            <button class="theme-opt compact" type="button" role="radio" aria-checked="false" data-keys-theme-opt="beige" tabindex="-1">
+              <span class="keysthumb keysthumb-beige" aria-hidden="true"><i class="w"></i><i class="b"></i></span>
+              <span class="theme-name">Beige</span>
+              <span class="tick" aria-hidden="true"></span>
+            </button>
+          </div>
+          <p class="set-label later" id="keysNoteColorLabel">Color de notas activas</p>
+          <div class="theme-list" id="keysNoteColorList" role="radiogroup" aria-labelledby="keysNoteColorLabel">
+            <button class="theme-opt compact" type="button" role="radio" aria-checked="false" data-keys-note-opt="red" tabindex="-1">
+              <span class="railthumb railthumb-red" aria-hidden="true"></span>
+              <span class="theme-name">Rojo</span>
+              <span class="tick" aria-hidden="true"></span>
+            </button>
+            <button class="theme-opt compact" type="button" role="radio" aria-checked="false" data-keys-note-opt="yellow" tabindex="-1">
+              <span class="railthumb railthumb-yellow" aria-hidden="true"></span>
+              <span class="theme-name">Amarillo</span>
+              <span class="tick" aria-hidden="true"></span>
+            </button>
+            <button class="theme-opt compact" type="button" role="radio" aria-checked="false" data-keys-note-opt="green" tabindex="-1">
+              <span class="railthumb railthumb-green" aria-hidden="true"></span>
+              <span class="theme-name">Verde</span>
+              <span class="tick" aria-hidden="true"></span>
+            </button>
+            <button class="theme-opt compact" type="button" role="radio" aria-checked="false" data-keys-note-opt="blue" tabindex="-1">
+              <span class="railthumb railthumb-blue" aria-hidden="true"></span>
+              <span class="theme-name">Azul</span>
+              <span class="tick" aria-hidden="true"></span>
+            </button>
+            <button class="theme-opt compact" type="button" role="radio" aria-checked="false" data-keys-note-opt="pink" tabindex="-1">
+              <span class="railthumb railthumb-pink" aria-hidden="true"></span>
+              <span class="theme-name">Rosa</span>
+              <span class="tick" aria-hidden="true"></span>
+            </button>
+            <button class="theme-opt compact" type="button" role="radio" aria-checked="false" data-keys-note-opt="celeste" tabindex="-1">
+              <span class="railthumb railthumb-celeste" aria-hidden="true"></span>
+              <span class="theme-name">Celeste</span>
+              <span class="tick" aria-hidden="true"></span>
+            </button>
+            <button class="theme-opt compact" type="button" role="radio" aria-checked="true" data-keys-note-opt="rainbow" tabindex="0">
+              <span class="railthumb railthumb-rainbow" aria-hidden="true"></span>
+              <span class="theme-name">Rainbow</span>
               <span class="tick" aria-hidden="true"></span>
             </button>
           </div>

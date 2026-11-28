@@ -75,7 +75,8 @@ function scaleSync(){
   el.scaleBtnTxt.textContent = SCALES[SCL.type].n;
   el.scaleList.querySelectorAll('.sc-opt').forEach(function(b){ b.setAttribute('aria-selected', Number(b.dataset.i) === SCL.type ? 'true' : 'false'); });
   drawScale();
-  if (boardShown() && typeof refreshFret === 'function'){ FB.sig = null; refreshFret(true); }      /* el nombre accesible del diapasón incluye la escala */
+  FB.sig = null;
+  if (typeof refreshFret === 'function') refreshFret(true);      /* el nombre accesible del diapasón incluye la escala; refreshFret también actualiza el teclado (piano.js), esté o no visible el diapasón */
 }
 function scaleSet(part){
   if (part.on !== undefined){ SCL.on = !!part.on; saveSetting('lgp-scale', SCL.on ? 'on' : 'off'); }
@@ -131,7 +132,7 @@ function scalePick(i){
 }
 var PANEL_PHONE_Q = '(max-width:640px), (max-height:500px) and (pointer:coarse)';
 var scaleX = null;
-/* Junto al diapasón (encima si está abajo, debajo si está arriba) y centrado en el punto donde se hizo el doble clic; en teléfono lo centra el CSS */
+/* Junto al diapasón o al teclado (el que esté a la vista; encima si está abajo, debajo si está arriba) y centrado en el punto donde se hizo el doble clic; en teléfono lo centra el CSS */
 function placeScales(cx){
   var p = el.scalesPanel;
   if (cx !== undefined) scaleX = cx;
@@ -140,10 +141,13 @@ function placeScales(cx){
   var phone = false;
   try { phone = window.matchMedia(PANEL_PHONE_Q).matches; } catch (e) {}
   if (phone) return;
-  var r = el.fretbar.getBoundingClientRect(), vw = document.documentElement.clientWidth, vh = window.innerHeight, w = p.offsetWidth;
+  var usingKeys = keysShown();
+  var bar = usingKeys ? el.keyboardCard : el.fretbar;
+  var pos = usingKeys ? document.documentElement.dataset.keysPos : document.documentElement.dataset.boardPos;
+  var r = bar.getBoundingClientRect(), vw = document.documentElement.clientWidth, vh = window.innerHeight, w = p.offsetWidth;
   var x = scaleX == null ? r.left + r.width / 2 : scaleX;
   p.style.left = Math.round(Math.max(12, Math.min(x - w / 2, vw - w - 12))) + 'px';
-  if (document.documentElement.dataset.boardPos === 'top'){
+  if (pos === 'top'){
     p.style.top = Math.round(r.bottom + 8) + 'px';
     p.style.maxHeight = Math.max(180, vh - r.bottom - 8 - 12) + 'px';
   } else {
@@ -152,7 +156,7 @@ function placeScales(cx){
   }
 }
 function openScalesAt(cx){
-  if (!boardShown()) return;
+  if (!boardShown() && !keysShown()) return;
   var now = Date.now();
   if (!el.scalesPanel.hidden && now - SCL.openedAt < 700) return;      /* un doble toque puede generar también un «dblclick» */
   closeMenus('scales');
@@ -202,22 +206,26 @@ function bindScales(){
     }
     else if (e.key === 'Escape'){ e.preventDefault(); e.stopPropagation(); scalePopHide(); el.scaleBtn.focus({ preventScroll:true }); }
   });
-  /* doble clic con el ratón */
-  el.fb.addEventListener('dblclick', function(e){ openScalesAt(e.clientX); });
-  /* doble toque (pantalla táctil o lápiz): dos toques seguidos, cerca uno del otro y sin arrastrar */
-  var down = null, last = null;
-  el.fb.addEventListener('pointerdown', function(e){
-    if (e.pointerType === 'mouse') return;
-    down = { id:e.pointerId, x:e.clientX, y:e.clientY, t:e.timeStamp };
-  });
-  el.fb.addEventListener('pointerup', function(e){
-    if (e.pointerType === 'mouse' || !down || down.id !== e.pointerId) return;
-    var d = down; down = null;
-    if (Math.abs(e.clientX - d.x) > 12 || Math.abs(e.clientY - d.y) > 12 || e.timeStamp - d.t > 450){ last = null; return; }
-    if (last && e.timeStamp - last.t < 380 && Math.abs(e.clientX - last.x) < 32 && Math.abs(e.clientY - last.y) < 32){ last = null; openScalesAt(e.clientX); }
-    else last = { x:e.clientX, y:e.clientY, t:e.timeStamp };
-  });
-  el.fb.addEventListener('pointercancel', function(){ down = null; last = null; });
+  /* doble clic (ratón) o doble toque (pantalla táctil o lápiz: dos toques seguidos, cerca uno del otro y sin arrastrar);
+     igual en el diapasón y en el teclado, el que esté a la vista */
+  function bindScaleOpener(node){
+    node.addEventListener('dblclick', function(e){ openScalesAt(e.clientX); });
+    var down = null, last = null;
+    node.addEventListener('pointerdown', function(e){
+      if (e.pointerType === 'mouse') return;
+      down = { id:e.pointerId, x:e.clientX, y:e.clientY, t:e.timeStamp };
+    });
+    node.addEventListener('pointerup', function(e){
+      if (e.pointerType === 'mouse' || !down || down.id !== e.pointerId) return;
+      var d = down; down = null;
+      if (Math.abs(e.clientX - d.x) > 12 || Math.abs(e.clientY - d.y) > 12 || e.timeStamp - d.t > 450){ last = null; return; }
+      if (last && e.timeStamp - last.t < 380 && Math.abs(e.clientX - last.x) < 32 && Math.abs(e.clientY - last.y) < 32){ last = null; openScalesAt(e.clientX); }
+      else last = { x:e.clientX, y:e.clientY, t:e.timeStamp };
+    });
+    node.addEventListener('pointercancel', function(){ down = null; last = null; });
+  }
+  bindScaleOpener(el.fb);
+  bindScaleOpener(el.keyboardCard);
   window.addEventListener('resize', function(){ if (!el.scalesPanel.hidden) placeScales(); });
 }
 

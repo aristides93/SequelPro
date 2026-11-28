@@ -18,10 +18,10 @@ var el = {
   rampIncDown:$('rampIncDown'), rampIncUp:$('rampIncUp'), rampIncBtn:$('rampIncBtn'), rampIncLabel:$('rampIncLabel'), rampIncList:$('rampIncList'),
   rampLaps:$('rampLaps'), rampLapsBox:$('rampLapsBox'), rampLapsUnit:$('rampLapsUnit'), rampLapsDown:$('rampLapsDown'), rampLapsUp:$('rampLapsUp'),
   zoomIn:$('zoomIn'), zoomOut:$('zoomOut'), zoomLabel:$('zoomLabel'), zoomBtn:$('zoomBtn'), zoomPanel:$('zoomPanel'),
-  settingsBtn:$('settingsBtn'), settingsPanel:$('settingsPanel'), settingsClose:$('settingsClose'), themeList:$('themeList'), boardSwitch:$('boardSwitch'), keysSwitch:$('keysSwitch'), keysPosList:$('keysPosList'), railColorList:$('railColorList'), boardThemeList:$('boardThemeList'), noteColorList:$('noteColorList'), boardPosList:$('boardPosList'), sheetModeList:$('sheetModeList'), libStrSwitch:$('libStrSwitch'), inlayList:$('inlayList'),
+  settingsBtn:$('settingsBtn'), settingsPanel:$('settingsPanel'), settingsClose:$('settingsClose'), themeList:$('themeList'), boardSwitch:$('boardSwitch'), keysSwitch:$('keysSwitch'), keysPosList:$('keysPosList'), keysNamesSwitch:$('keysNamesSwitch'), railColorList:$('railColorList'), boardThemeList:$('boardThemeList'), noteColorList:$('noteColorList'), keysThemeList:$('keysThemeList'), keysNoteColorList:$('keysNoteColorList'), boardPosList:$('boardPosList'), sheetModeList:$('sheetModeList'), libStrSwitch:$('libStrSwitch'), inlayList:$('inlayList'),
   viewport:$('viewport'), sheet:$('sheet'), host:$('alphaTab'), pill:$('pill'),
   fretbar:$('fretbar'), fb:$('fretboard'), board:$('board'), frets:$('boardFrets'), dots:$('boardDots'), strs:$('boardStrings'), markers:$('markers'), boardNote:$('boardNote'), fretTuning:$('fretTuning'), ftName:$('ftName'), ftNotes:$('ftNotes'),
-  pianoWhite:$('pianoWhite'), pianoBlack:$('pianoBlack'), keyboardCard:$('keyboardCard')
+  pianoWhite:$('pianoWhite'), pianoBlack:$('pianoBlack'), keyboardCard:$('keyboardCard'), pkScaleTitle:$('pkScaleTitle')
 };
 
 var ICON_PLAY  = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8A1 1 0 0 0 8 5.2z"/></svg>';

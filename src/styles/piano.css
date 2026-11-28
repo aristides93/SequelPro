@@ -18,6 +18,7 @@ html[data-rail-color="yellow"]{--rail-dark:#B18B24;--rail-light:#E9B72F}
 html[data-rail-color="green"]{--rail-dark:#2E8144;--rail-light:#3CAA59}
 html[data-rail-color="blue"]{--rail-dark:#1B479C;--rail-light:#235ECD}
 html[data-rail-color="pink"]{--rail-dark:#AE40B2;--rail-light:#E554EA}
+html[data-rail-color="celeste"]{--rail-dark:#2EA3A3;--rail-light:#3CD6D6}
 html[data-rail-color="black"]{--rail-dark:#232327;--rail-light:#2E2E33}
 .pk-rail{
   position:relative;
@@ -27,6 +28,26 @@ html[data-rail-color="black"]{--rail-dark:#232327;--rail-light:#2E2E33}
   background:linear-gradient(to bottom,var(--rail-dark) 0%,var(--rail-dark) 38%,var(--rail-light) 38%,var(--rail-light) 100%);
   box-shadow:0 6px 0 rgba(0,0,0,.28);
 }
+/* nombre de la escala (por ejemplo «C# Lidia»), mismo formato que sobre el diapasón (.scale-title) pero con los colores
+   de la apariencia oscura siempre: la tarjeta del teclado es oscura sin importar la apariencia (Light/Mix/Dark) activa. */
+.pk-scale-title{
+  width:100%;
+  height:20px;
+  margin-bottom:6px;
+  line-height:20px;
+  text-align:center;
+  font-size:14px;
+  font-weight:600;
+  color:#E6EAF3;
+  background:#0D1017;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  pointer-events:none;
+  user-select:none;
+  -webkit-user-select:none;
+}
+.pk-scale-title[hidden]{display:none}
 .pk-keys{position:relative;flex:1 1 auto}
 .pk-white{position:absolute;inset:0;display:flex;gap:2px}
 .pk-w{
@@ -48,7 +69,92 @@ html[data-rail-color="black"]{--rail-dark:#232327;--rail-light:#2E2E33}
     inset 2px 0 0 #B3B0AB,
     inset -2px 0 0 #F7F6F4;
 }
-/* nota activa: una capa roja translúcida encima de la tecla, con la misma forma que ella */
+html[data-keys-theme="white"] .pk-w::before{
+  background:#E2EAF5;
+  box-shadow:
+    0 1px 0 rgba(0,0,0,.5) inset,
+    inset 2px 0 0 #ACB2BB,
+    inset -2px 0 0 #F4F7FB;
+}
+/* nota activa: una capa translúcida (color elegible en Configuraciones) encima de la tecla, con la misma forma que ella */
+html,html[data-keys-note-color="red"]{--pk-active:rgba(234,83,70,.64)}
+html[data-keys-note-color="yellow"]{--pk-active:rgba(233,183,47,.64)}
+html[data-keys-note-color="green"]{--pk-active:rgba(60,170,89,.64)}
+html[data-keys-note-color="blue"]{--pk-active:rgba(35,94,205,.64)}
+html[data-keys-note-color="pink"]{--pk-active:rgba(229,84,234,.64)}
+html[data-keys-note-color="celeste"]{--pk-active:rgba(60,214,214,.64)}
+/* Rainbow: un color fijo por nota (pitch class), sin importar la octava; cada tecla trae su propio data-pc */
+html{
+  --pk-pc0:rgba(35,94,205,.64);    /* Do: Azul */
+  --pk-pc1:rgba(233,183,47,.64);   /* Do#: Amarillo */
+  --pk-pc2:rgba(234,83,70,.64);    /* Re: Rojo */
+  --pk-pc3:rgba(60,214,214,.64);   /* Re#: Celeste */
+  --pk-pc4:rgba(60,170,89,.64);    /* Mi: Verde */
+  --pk-pc5:rgba(229,84,234,.64);   /* Fa: Rosa */
+  --pk-pc6:rgba(35,94,205,.64);    /* Fa#: Azul */
+  --pk-pc7:rgba(233,183,47,.64);   /* Sol: Amarillo */
+  --pk-pc8:rgba(234,83,70,.64);    /* Sol#: Rojo */
+  --pk-pc9:rgba(60,214,214,.64);   /* La: Celeste */
+  --pk-pc10:rgba(60,170,89,.64);   /* La#: Verde */
+  --pk-pc11:rgba(229,84,234,.64);  /* Si: Rosa */
+}
+html[data-keys-note-color="rainbow"] [data-pc="0"].pk-active::after{background:var(--pk-pc0)}
+html[data-keys-note-color="rainbow"] [data-pc="1"].pk-active::after{background:var(--pk-pc1)}
+html[data-keys-note-color="rainbow"] [data-pc="2"].pk-active::after{background:var(--pk-pc2)}
+html[data-keys-note-color="rainbow"] [data-pc="3"].pk-active::after{background:var(--pk-pc3)}
+html[data-keys-note-color="rainbow"] [data-pc="4"].pk-active::after{background:var(--pk-pc4)}
+html[data-keys-note-color="rainbow"] [data-pc="5"].pk-active::after{background:var(--pk-pc5)}
+html[data-keys-note-color="rainbow"] [data-pc="6"].pk-active::after{background:var(--pk-pc6)}
+html[data-keys-note-color="rainbow"] [data-pc="7"].pk-active::after{background:var(--pk-pc7)}
+html[data-keys-note-color="rainbow"] [data-pc="8"].pk-active::after{background:var(--pk-pc8)}
+html[data-keys-note-color="rainbow"] [data-pc="9"].pk-active::after{background:var(--pk-pc9)}
+html[data-keys-note-color="rainbow"] [data-pc="10"].pk-active::after{background:var(--pk-pc10)}
+html[data-keys-note-color="rainbow"] [data-pc="11"].pk-active::after{background:var(--pk-pc11)}
+/* nombre de nota sobre la tecla activa («Ver nombre de notas»): fondo = color de «Color de notas activas» (sólido, con tono propio para el indicador); texto y borde blancos */
+html,html[data-keys-note-color="red"]{--pk-label:#EA5346}
+html[data-keys-note-color="yellow"]{--pk-label:#E0A607}
+html[data-keys-note-color="green"]{--pk-label:#3CAA59}
+html[data-keys-note-color="blue"]{--pk-label:#235ECD}
+html[data-keys-note-color="pink"]{--pk-label:#E554EA}
+html[data-keys-note-color="celeste"]{--pk-label:#36C2C2}
+.pk-label{
+  display:none;
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%);
+  z-index:3;
+  align-items:center;
+  justify-content:center;
+  min-width:20px;
+  height:18px;
+  padding:0 4px;
+  border-radius:4px;
+  font-family:inherit;
+  font-weight:700;
+  font-size:10px;
+  line-height:1;
+  white-space:nowrap;
+  pointer-events:none;
+  background:var(--pk-label);
+  color:#FFFFFF;
+  border:1.5px solid #FFFFFF;
+}
+html[data-keys-names="on"] .pk-active .pk-label{display:flex}
+.pk-b .pk-label{bottom:8%}
+.pk-w .pk-label{bottom:16%}
+/* Rainbow: el nombre de nota toma el color sólido de su propia nota */
+html[data-keys-note-color="rainbow"] [data-pc="0"] .pk-label{background:#235ECD}
+html[data-keys-note-color="rainbow"] [data-pc="1"] .pk-label{background:#E0A607}
+html[data-keys-note-color="rainbow"] [data-pc="2"] .pk-label{background:#EA5346}
+html[data-keys-note-color="rainbow"] [data-pc="3"] .pk-label{background:#36C2C2}
+html[data-keys-note-color="rainbow"] [data-pc="4"] .pk-label{background:#3CAA59}
+html[data-keys-note-color="rainbow"] [data-pc="5"] .pk-label{background:#E554EA}
+html[data-keys-note-color="rainbow"] [data-pc="6"] .pk-label{background:#235ECD}
+html[data-keys-note-color="rainbow"] [data-pc="7"] .pk-label{background:#E0A607}
+html[data-keys-note-color="rainbow"] [data-pc="8"] .pk-label{background:#EA5346}
+html[data-keys-note-color="rainbow"] [data-pc="9"] .pk-label{background:#36C2C2}
+html[data-keys-note-color="rainbow"] [data-pc="10"] .pk-label{background:#3CAA59}
+html[data-keys-note-color="rainbow"] [data-pc="11"] .pk-label{background:#E554EA}
 .pk-w::after{
   content:'';
   position:absolute;
@@ -57,11 +163,11 @@ html[data-rail-color="black"]{--rail-dark:#232327;--rail-light:#2E2E33}
   background:rgba(234,83,70,0);
   pointer-events:none;
 }
-.pk-w.pk-active::after{background:rgba(234,83,70,.64)}
+.pk-w.pk-active::after{background:var(--pk-active)}
 .pk-dot{
   position:absolute;
   left:50%;
-  top:50%;
+  top:62%;
   width:11px;
   height:11px;
   margin:-5.5px 0 0 -5.5px;
@@ -69,7 +175,7 @@ html[data-rail-color="black"]{--rail-dark:#232327;--rail-light:#2E2E33}
   border:1.6px solid #2E2E33;
   pointer-events:none;
 }
-.pk-black{position:absolute;left:0;right:0;top:0;height:60%;pointer-events:none}
+.pk-black{position:absolute;left:0;right:0;top:0;height:52%;pointer-events:none}
 .pk-b{
   position:absolute;
   top:0;
@@ -81,6 +187,9 @@ html[data-rail-color="black"]{--rail-dark:#232327;--rail-light:#2E2E33}
   border-top:none;
   border-radius:0 0 3px 3px;
 }
+html[data-keys-theme="white"] .pk-b{
+  background:linear-gradient(to bottom,#23232E 0%,#6B6B88 82%,#9A9AC0 86%,#272733 90%,#272733 100%);
+}
 .pk-b::after{
   content:'';
   position:absolute;
@@ -89,7 +198,7 @@ html[data-rail-color="black"]{--rail-dark:#232327;--rail-light:#2E2E33}
   background:rgba(234,83,70,0);
   pointer-events:none;
 }
-.pk-b.pk-active::after{background:rgba(234,83,70,.64)}
+.pk-b.pk-active::after{background:var(--pk-active)}
 /* teclado oculto: el diapasón ocupa ese espacio; si los dos están apagados, toda la barra se oculta */
 html[data-keys="off"] .keyboard-card{display:none}
 html[data-board="off"] .fretboard-card{display:none}
@@ -108,4 +217,6 @@ html[data-keys="on"][data-keys-pos="top"] .pill{bottom:24px}
 .railthumb-green{background:#3CAA59}
 .railthumb-blue{background:#235ECD}
 .railthumb-pink{background:#E554EA}
+.railthumb-celeste{background:#3CD6D6}
 .railthumb-black{background:#2E2E33}
+.railthumb-rainbow{background:linear-gradient(90deg,#235ECD,#E9B72F,#EA5346,#3CD6D6,#3CAA59,#E554EA)}

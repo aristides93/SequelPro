@@ -134,6 +134,13 @@
 .nthumb-green{--n-bg:#23AD48;--n-fg:#ffffff;--n-abg:#ffffff;--n-afg:#23AD48}
 .nthumb-blue{--n-bg:#1C64EA;--n-fg:#ffffff;--n-abg:#ffffff;--n-afg:#1C64EA}
 .nthumb-pink{--n-bg:#E31CEA;--n-fg:#ffffff;--n-abg:#ffffff;--n-afg:#E31CEA}
+/* miniatura de «Apariencia de teclas»: media tecla blanca y media tecla negra */
+.keysthumb{display:flex;height:34px;border-radius:6px;overflow:hidden;box-shadow:0 0 0 1px rgba(128,138,160,.4)}
+.keysthumb i{flex:1 1 0;display:block}
+.keysthumb-beige i.w{background:#EBE8E1}
+.keysthumb-beige i.b{background:#707070}
+.keysthumb-white i.w{background:#E2EAF5}
+.keysthumb-white i.b{background:#6B6B88}
 .switch{
   flex:none;
   position:relative;
