@@ -1,0 +1,200 @@
+/* ---------- Teclas y tooltips ---------- */
+kbd{
+  display:inline-grid;
+  place-items:center;
+  min-width:22px;
+  height:22px;
+  padding:0 6px;
+  border:1px solid var(--line-strong);
+  border-bottom-width:2px;
+  border-radius:6px;
+  background:var(--hover);
+  color:var(--ink);
+  font:500 12px/1 'Figtree',system-ui,sans-serif;
+  white-space:nowrap;
+}
+.keys-plus{color:var(--muted);font-size:12px}
+.keys-note{margin:14px 2px 4px;color:var(--muted);font-size:12.5px;line-height:1.4}
+#keysView{padding-top:6px}
+.keys-title{margin:16px 2px 4px;font-weight:600;font-size:13px;color:var(--ink)}
+.keys-title:first-child{margin-top:8px}
+.keys-list{list-style:none;margin:0;padding:0}
+.keys-list li{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:40px;padding:6px 2px;border-bottom:1px solid var(--line)}
+.keys-list li:last-child{border-bottom:0}
+.key-name{min-width:0}
+.key-name small{display:block;margin-top:1px;color:var(--muted);font-size:12.5px;line-height:1.3}
+.key-caps{flex:none;display:inline-flex;align-items:center;gap:4px}
+
+/* tooltip de los botones: aparece al dejar el mouse encima un momento */
+.tip{
+  --tip-bg:#161b26;--tip-ink:#f2f4f9;--tip-muted:#a9b2c4;--tip-key:rgba(255,255,255,.14);--tip-key-line:rgba(255,255,255,.26);
+  position:fixed;
+  z-index:90;
+  left:0;
+  top:0;
+  width:max-content;
+  max-width:300px;
+  padding:8px 10px;
+  border:1px solid transparent;
+  border-radius:9px;
+  background:var(--tip-bg);
+  color:var(--tip-ink);
+  box-shadow:0 8px 22px rgba(0,0,0,.28);
+  font-size:13px;
+  line-height:1.35;
+  pointer-events:none;
+  opacity:0;
+  transform:translateY(-3px);
+  transition:opacity .14s ease-out,transform .14s ease-out;
+}
+:root[data-theme="mix"] .tip,:root[data-theme="dark"] .tip{--tip-bg:#2a3245;--tip-muted:#a9b2c4;border-color:#3d4760}
+.tip[hidden]{display:none}
+.tip.show{opacity:1;transform:none}
+.tip-main{display:flex;align-items:center;gap:12px}
+.tip-name{font-weight:600;white-space:nowrap}
+.tip-keys{display:inline-flex;align-items:center;gap:4px;margin-left:auto;padding-left:4px}
+.tip kbd{background:var(--tip-key);border-color:var(--tip-key-line);color:var(--tip-ink);min-width:20px;height:20px;font-size:11.5px}
+.tip .keys-plus{color:var(--tip-muted);font-size:11.5px}
+.tip-desc{margin-top:3px;color:var(--tip-muted);font-weight:400}
+.tip-extra{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:6px;padding-top:6px;border-top:1px solid var(--tip-key)}
+.tip-extra span:first-child{color:var(--tip-muted)}
+
+/* ---------- Pantallas pequeñas ---------- */
+@media (max-width:1700px){
+  #tracksBtn .cur{display:none}          /* el nombre de la pista visible ya se ve marcado en el menú: se cede el espacio al nombre del archivo */
+}
+@media (max-width:1500px){
+  #settingsBtn .label{display:none}
+  #settingsBtn{padding:0 10px}
+}
+@media (max-width:1450px){
+  /* a 1280 px hay que ganar unos píxeles para mantener una sola fila y dejar sitio al nombre de la canción */
+  .toolbar{padding-left:14px;padding-right:14px;column-gap:10px}
+  .group.right{gap:6px}
+  .field{gap:6px}
+  .fname{min-width:56px}
+  .nowwrap.has-file{min-width:calc(4px + 44px + 12px + 56px + 10px + 30px + 14px + 146px)}
+}
+@media (max-width:1330px){
+  #tracksBtn .label{display:none}        /* el botón de la Biblioteca (con su nombre) ocupa su sitio: «Pistas» queda solo con el icono */
+  #tracksBtn{padding:0 10px}
+}
+.bottombar{display:none}
+@media (max-width:760px){
+  #speedDown,#speedUp{display:none}         /* teléfono y pantallas chicas: la velocidad solo se elige en la lista */
+  /* el diapasón se escala para que se vea 3/4 de su largo en el ancho de la hoja (el tablero mide 4/3 de ese ancho) y el resto se alcanza con scroll horizontal;
+     su alto sigue al ancho del tablero con un mínimo para que se lean las notas */
+  :root{--bh6:clamp(var(--bh-min-phone, 100px),calc(var(--sheet-w, calc(100vw - 16px)) * 4 / 3 * .136),240px)}
+  .board{min-width:calc(var(--sheet-w, calc(100vw - 16px)) * 4 / 3)}
+  .fretboard-card{overscroll-behavior-x:contain;scrollbar-width:none}
+  .fretboard-card::-webkit-scrollbar{display:none}
+  .mk{left:clamp(0px,var(--l),calc(100% - var(--u) * 38)) !important}      /* con el diapasón más angosto que alto, las notas de los extremos (cuerda al aire, traste 24) no se recortan */
+  .sheet{padding:10px 2px 18px}              /* hoja casi a todo lo ancho: más partitura en pantalla */
+}
+@media (max-width:980px){
+  .btn .label,.field > span{display:none}
+  .btn .cur{display:none}
+  .btn{padding:0 10px}
+}
+@media (max-width:640px), (max-height:500px) and (pointer:coarse){
+  #speedDown,#speedUp{display:none}
+  .toolbar{padding:8px 12px}
+  .nowwrap.has-file{min-width:0}                    /* teléfono: el nombre se recorta con «…» en lugar de desbordar la barra */
+  .fname{min-width:0}
+  .divider{display:none}
+  html[data-sheet-mode] .at-viewport{padding:14px 8px 80px}      /* en teléfono el margen es el mismo con Compacta y con Ancho Completo */
+  .pill{bottom:calc(var(--bh) + 44px + var(--sc-title-h) + var(--bar-h, 0px))}
+  html[data-board-pos="top"] .pill,html[data-board="off"] .pill{bottom:calc(24px + var(--bar-h, 0px))}
+  /* menú de Incremento de velocidad: al centro de la pantalla, a todo el ancho (con el mismo margen), como la Biblioteca; el resto se atenúa */
+  .panel.loop-panel{position:fixed;left:12px;right:12px;top:50%;bottom:auto;width:auto;min-width:0;transform:translateY(-50%);box-shadow:0 0 0 100vmax rgba(10,14,24,.42),var(--sh-pop)}
+  .loop-panel .ramp-ctl{width:min(152px,46vw)}
+  /* Escalas: igual que el menú del Loop, al centro de la pantalla y a todo el ancho */
+  .panel.scales-panel{left:12px;right:12px;top:50%;bottom:auto;width:auto;transform:translateY(-50%);box-shadow:0 0 0 100vmax rgba(10,14,24,.42),var(--sh-pop)}
+  .sc-select{width:min(196px,52vw)}
+  .sc-key{height:42px}
+  #libPanel{left:8px;top:8px;transform:none;width:calc(100vw - 16px);height:calc(100vh - 16px);height:calc(100dvh - 16px);padding:12px}
+  /* la barra de abajo solo existe en vertical: con el teléfono acostado todo vuelve a la barra de arriba, como en escritorio (misma condición que barsOnPhone en el JS) */
+  @media (orientation:portrait), (min-height:501px), (pointer:fine), (pointer:none){
+    .group.right{margin-left:0;width:100%;justify-content:space-between}
+    /* barra de abajo, siempre pegada al borde: arriba el asa; después Pistas a la izquierda y el tiempo y el play a la derecha (con el tiempo a la izquierda del play);
+       debajo, cerradas, las opciones que se revelan al deslizar la barra hacia arriba. Sin «position» ni «z-index» propios, para que sus menús (fijos) queden por encima de la barra de arriba */
+    .bottombar{display:flex;flex:none;order:3;position:relative;flex-direction:column;padding:0 12px calc(8px + env(safe-area-inset-bottom, 0px));background:var(--paper);border-top:1px solid var(--line);touch-action:none;transition:margin-top .26s cubic-bezier(.22,.8,.2,1)}
+    .bottombar.is-drag{transition:none}
+    /* con el diapasón abajo y activado, la barra no lo empuja: se abre encima de él (su alto en el documento sigue siendo el de cerrada) */
+    html:not([data-board="off"]):not([data-board-pos="top"]) .bottombar{margin-top:calc(var(--opt-h, 0px) * -1)}
+    .bar-grip{flex:none;display:flex;align-items:center;justify-content:center;width:100%;height:22px;margin:0;padding:0;border:0;background:none;cursor:grab;touch-action:none;-webkit-tap-highlight-color:transparent}
+    .bar-grip::before{content:"";width:40px;height:4px;border-radius:2px;background:var(--line-strong);transition:background .15s,width .15s}
+    .bar-grip:hover::before,.bottombar.is-open .bar-grip::before{background:var(--muted)}
+    .bottombar.is-drag .bar-grip{cursor:grabbing}
+    .bar-main{display:flex;align-items:center;justify-content:space-between;gap:12px;-webkit-user-select:none;user-select:none}
+    .bar-main .btn{height:44px}
+    #tracksBtn{padding:0 16px}
+    .bar-main #tracksBtn .label{display:inline}
+    /* el botón dice el nombre de la pista elegida (se recorta con «…» si no cabe) y no la palabra «Pistas» */
+    .bar-main #tracksMenu{display:flex;flex:0 1 auto;min-width:0}
+    .bar-main #tracksBtn{min-width:0;max-width:100%}
+    .bar-main #tracksBtn.has-cur .label{display:none}
+    .bar-main #tracksBtn.has-cur .cur{display:block;min-width:0;max-width:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink);font-weight:500}
+    .bar-main #tracksBtn svg{flex:none}
+    .bar-main .transport{gap:12px;flex-direction:row-reverse}
+    .bar-main .time{min-width:0;text-align:right;font-size:15px}
+    /* opciones que se revelan al deslizar: su alto va de 0 al necesario para verlas todas (lo fija el JS) */
+    .bar-options{height:0;overflow:hidden;visibility:hidden;transition:height .26s cubic-bezier(.22,.8,.2,1),visibility 0s linear .26s}
+    .bar-options:not([inert]){visibility:visible;transition:height .26s cubic-bezier(.22,.8,.2,1)}
+    .bottombar.is-drag .bar-options{transition:none}
+    .bar-options-in{display:flow-root;padding-bottom:4px}
+    .bar-options-in::before{content:"";display:block;height:1px;margin:8px 0 12px;background:var(--line)}
+    .bar-options .group.right{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;width:100%;margin:0;justify-content:stretch}
+    #tempoField,#speedField{grid-column:span 2;display:flex}
+    #tempoField > .zoom,#speedField > .zoom{flex:1;min-width:0;height:44px;justify-content:center}
+    #speedBox .menu{flex:1;min-width:0}
+    #speedBox .value{width:100%;justify-content:center}
+    #pitchMenu,#loopSplit{display:flex;min-width:0}
+    #pitchMenu > .btn,#countBtn,#loopBtn{width:100%;height:44px;justify-content:center}
+    #loopModeBtn{flex:1;min-width:0;height:44px;justify-content:center}
+    #loopMenuBtn{flex:none;height:44px}
+    .bottombar .panel{touch-action:pan-y}
+    @media (min-width:520px){      /* pantalla ancha (teléfono acostado): las opciones caben en una sola fila */
+      .bar-options .group.right{grid-template-columns:repeat(8,minmax(0,1fr))}
+    }
+    #nowWrap > #settingsBtn{margin-left:auto;flex:none}
+    /* el menú de Pistas sale justo encima de la barra de abajo, a todo el ancho */
+    #tracksPanel{position:fixed;left:12px;right:12px;top:auto;bottom:calc(var(--bar-h, 64px) + 8px);width:auto;max-height:calc(100vh - var(--panel-top,128px) - var(--bar-h, 64px) - 16px);max-height:calc(100dvh - var(--panel-top,128px) - var(--bar-h, 64px) - 16px)}
+    /* listas de Velocidad y Tono: salen justo encima de la barra de abajo, a todo el ancho, como Pistas */
+    #speedPanel,#pitchPanel{position:fixed;left:12px;right:12px;top:auto;bottom:calc(var(--bar-h, 64px) + 8px);width:auto;min-width:0;transform:none;max-height:calc(100vh - var(--panel-top,72px) - var(--bar-h, 64px) - 16px);max-height:calc(100dvh - var(--panel-top,72px) - var(--bar-h, 64px) - 16px)}
+    #speedPanel .opt{height:40px}
+    #pitchPanel .pitch-row{gap:12px}
+  }
+}
+/* Teléfono acostado: todos los controles caben en la barra de arriba (una sola fila, un poco más compacta que en escritorio) */
+@media (orientation:landscape) and (max-height:500px) and (pointer:coarse){
+  .toolbar{padding:6px 10px;column-gap:8px;flex-wrap:nowrap}
+  .nowwrap{gap:6px}
+  .nowwrap > .transport{gap:8px}
+  .now{padding-right:6px}
+  .now-cover.lib-cover{width:40px;height:40px}
+  .time{min-width:0;font-size:13px;white-space:nowrap}
+  .group.right{flex:none;flex-wrap:nowrap;gap:4px;margin-left:auto}
+  .group.right .btn{padding:0 8px}
+  #countBtn,#loopBtn,#loopModeBtn,#pitchBtn{padding:0 8px}
+  .tempo{padding:0 8px 0 0}
+  .tempo input{width:34px}
+  #speedBtn{padding:0 8px;gap:4px}
+  @media (max-width:700px){        /* teléfonos acostados muy angostos: se aprietan un poco los botones para que quepan la portada y su flecha */
+    .group.right{gap:2px}
+    .group.right .btn,#countBtn,#loopBtn,#loopModeBtn,#pitchBtn,#speedBtn{padding:0 6px}
+    .tempo{padding:0 6px 0 0}
+    .tempo input{width:30px}
+    .now .fname{display:none}          /* no queda sitio para el nombre: se ve la portada (que abre la Biblioteca) y su flecha */
+  }
+}
+/* Escalas con el teléfono acostado: al centro, sin abarcar todo el ancho */
+@media (orientation:landscape) and (max-height:500px) and (pointer:coarse){
+  .panel.scales-panel{left:50%;right:auto;width:min(520px,calc(100vw - 24px));transform:translate(-50%,-50%)}
+}
+/* Configuración en teléfonos (vertical y horizontal), igual que la Biblioteca: no sale como panel lateral sino a todo lo ancho y alto de la pantalla, con el resto atenuado */
+@media (max-width:640px), (max-height:500px) and (pointer:coarse){
+  .drawer{z-index:50;left:8px;right:auto;top:8px;bottom:auto;width:calc(100vw - 16px);height:calc(100vh - 16px);height:calc(100dvh - 16px);border:0;border-radius:16px;overflow:hidden;box-shadow:0 0 0 100vmax rgba(10,14,24,.42),var(--sh-pop)}
+  .drawer:not([hidden]){animation:drawer-pop .18s ease-out}
+}
+@keyframes drawer-pop{from{transform:scale(.97);opacity:0}to{transform:none;opacity:1}}

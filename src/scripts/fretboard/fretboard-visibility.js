@@ -1,0 +1,66 @@
+/* ---------- diapasón: mostrar / ocultar y apariencia (Dark, Amarillo) ---------- */
+var BOARD_THEMES = ['dark', 'yellow', 'light', 'brown'];
+function saveSetting(key, value){ try { localStorage.setItem(key, value); } catch (e) {} }
+function boardShown(){ return document.documentElement.dataset.board !== 'off'; }
+/* Con el teléfono acostado el diapasón se apaga solo (sin tocar lo que el usuario tiene guardado) y, al volver a vertical, se enciende de nuevo si estaba así.
+   Si el usuario lo enciende o apaga a mano mientras tanto, esa decisión manda. */
+var boardAuto = { was:null };
+function phoneLandscape(){ try { return window.matchMedia(LAND_Q).matches; } catch (e) { return false; } }
+function applyLandscapeBoard(){
+  if (phoneLandscape()){
+    if (boardAuto.was === null && boardShown()){ boardAuto.was = true; setBoardShown(false, true); }
+  } else if (boardAuto.was !== null){
+    var was = boardAuto.was; boardAuto.was = null;
+    if (was && !boardShown()) setBoardShown(true, true);
+  }
+}
+function setBoardShown(on, auto){
+  document.documentElement.dataset.board = on ? 'on' : 'off';
+  if (!auto){ saveSetting('lgp-board', on ? 'on' : 'off'); boardAuto.was = null; }
+  el.boardSwitch.setAttribute('aria-checked', on ? 'true' : 'false');
+  if (on){ alignBoard(); refreshFret(true); }     /* mientras estuvo oculto no se actualizó */
+  else if (!el.scalesPanel.hidden) closeMenus();   /* sin diapasón, el menú de Escalas no tiene a qué estar pegado */
+}
+function setBoardTheme(name){
+  if (BOARD_THEMES.indexOf(name) < 0) name = 'light';
+  document.documentElement.dataset.boardTheme = name;
+  saveSetting('lgp-board-theme', name);
+  syncRadios(el.boardThemeList, 'data-board-opt', name);
+}
+var BOARD_POS = ['bottom', 'top'];
+function setBoardPos(name){
+  if (BOARD_POS.indexOf(name) < 0) name = 'bottom';
+  document.documentElement.dataset.boardPos = name;
+  saveSetting('lgp-board-pos', name);
+  syncRadios(el.boardPosList, 'data-pos-opt', name);
+  alignBoard();
+}
+var INLAYS = ['none', 'dot', 'diamond', 'ring', 'rect', 'trap', 'tri'];
+function inlayKind(){ var k = document.documentElement.dataset.inlay; return INLAYS.indexOf(k) >= 0 ? k : 'diamond'; }
+function setInlay(name){
+  if (INLAYS.indexOf(name) < 0) name = 'dot';
+  document.documentElement.dataset.inlay = name;
+  saveSetting('lgp-inlay', name);
+  syncRadios(el.inlayList, 'data-inlay-opt', name);
+  buildInlays();
+}
+var NOTE_COLORS = ['red', 'yellow', 'green', 'blue', 'pink'];
+function setNoteColor(name){
+  if (NOTE_COLORS.indexOf(name) < 0) name = 'red';
+  document.documentElement.dataset.noteColor = name;
+  saveSetting('lgp-note-color', name);
+  syncRadios(el.noteColorList, 'data-note-opt', name);
+}
+function bindBoardSettings(){
+  el.boardSwitch.setAttribute('aria-checked', boardShown() ? 'true' : 'false');
+  el.boardSwitch.addEventListener('click', function(){ setBoardShown(!boardShown()); });
+  syncRadios(el.boardPosList, 'data-pos-opt', document.documentElement.dataset.boardPos === 'top' ? 'top' : 'bottom');
+  bindRadios(el.boardPosList, 'data-pos-opt', setBoardPos);
+  syncRadios(el.boardThemeList, 'data-board-opt', BOARD_THEMES.indexOf(document.documentElement.dataset.boardTheme) >= 0 ? document.documentElement.dataset.boardTheme : 'light');
+  bindRadios(el.boardThemeList, 'data-board-opt', setBoardTheme);
+  syncRadios(el.inlayList, 'data-inlay-opt', inlayKind());
+  bindRadios(el.inlayList, 'data-inlay-opt', setInlay);
+  syncRadios(el.noteColorList, 'data-note-opt', NOTE_COLORS.indexOf(document.documentElement.dataset.noteColor) >= 0 ? document.documentElement.dataset.noteColor : 'blue');
+  bindRadios(el.noteColorList, 'data-note-opt', setNoteColor);
+}
+

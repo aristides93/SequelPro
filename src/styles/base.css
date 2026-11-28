@@ -1,0 +1,101 @@
+
+@font-face{
+  font-family:'Figtree';
+  src:url(../../assets/fonts/figtree/Figtree-Variable.woff2)) format('woff2');
+  font-weight:300 900;
+  font-style:normal;
+  font-display:swap;
+}
+:root{
+  color-scheme:light;
+  --paper:#ffffff;
+  --canvas:#edf0f5;
+  --ink:#161b26;
+  --muted:#5d677a;
+  --line:#dce1ea;
+  --line-strong:#c4ccda;
+  --accent:#2748e8;
+  --accent-strong:#1b35b8;
+  --accent-tint:#e9edff;
+  --danger:#b42318;
+  --hover:#f4f6fa;
+  --ghost-hi:rgba(255,255,255,.65);
+  --on-accent:#fff;
+  --accent-fill:#2748e8;
+  --accent-fill-hover:#1b35b8;
+  --disabled:#c5cce0;
+  --radio:#aab3c5;
+  --sh-pop:0 14px 36px rgba(22,27,38,.16);
+  --sh-card:0 2px 8px rgba(22,27,38,.05);
+  --sh-drawer:-14px 0 32px rgba(22,27,38,.10);
+  --drop:rgba(233,237,255,.8);
+  --drop-strong:rgba(233,237,255,.85);
+  /* la hoja de la partitura tiene sus propios colores: en Mix se queda blanca aunque todo lo demás sea oscuro */
+  --sheet-bg:#FAFAFA;
+  --sheet-ring:#dce1ea;
+  --sheet-accent:#2748e8;
+  --sheet-sel:rgba(39,72,232,.13);
+  /* modo Loop: verde de la selección y de las barras de inicio y fin */
+  --loop:#1f9d55;
+  --loop-sel:rgba(31,157,85,.22);
+  --loop-btn-fg:#15803d;
+  --loop-btn-bg:#e5f6ec;
+  /* color de las notas del diapasón: la activa y las demás del compás (ver "Color de notas activas") */
+  --mk-bg:#EA2C1C;
+  --mk-fg:#ffffff;
+  --mk-alt-bg:#ffffff;
+  --mk-alt-fg:#EA2C1C;
+  --toolbar-h:64px;
+  /* El diapasón mide como máximo lo mismo que la hoja de la partitura (--sheet-x / --sheet-w se miden con JS);
+     su alto sale de la proporción de la imagen de referencia (270 / 1986). */
+  --bh6:clamp(160px,calc(var(--sheet-w, min(1240px, 100vw - 40px)) * .136),240px);   /* alto del diapasón de una guitarra de 6 cuerdas */
+  --hk:1;                                  /* alto del instrumento visible respecto a la guitarra de 6 cuerdas (lo pone el script) */
+  --bh:calc(var(--bh6) * var(--hk));       /* alto real del diapasón */
+  --sc-title-h:0px;                        /* alto extra de la zona del diapasón cuando arriba va el nombre de la escala (Escalas activo) */
+}
+html[data-scale-view="on"]{--sc-title-h:26px}
+/* Mix y Dark comparten la paleta oscura; solo cambia la hoja de la partitura */
+:root[data-theme="mix"],:root[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#171b25;
+  --canvas:#0d1017;
+  --ink:#e6eaf3;
+  --muted:#9aa4b8;
+  --line:#262d3b;
+  --line-strong:#3a4358;
+  --accent:#7d96ff;
+  --accent-strong:#aebdff;
+  --accent-tint:#232c52;
+  --danger:#ff8f86;
+  --hover:#1f2533;
+  --ghost-hi:rgba(255,255,255,.09);
+  --accent-fill:#4560f0;
+  --accent-fill-hover:#3249d6;
+  --disabled:#363e52;
+  --radio:#66718a;
+  --sh-pop:0 14px 36px rgba(0,0,0,.55);
+  --sh-card:0 2px 10px rgba(0,0,0,.35);
+  --sh-drawer:-14px 0 32px rgba(0,0,0,.45);
+  --drop:rgba(35,44,82,.85);
+  --drop-strong:rgba(35,44,82,.92);
+  --loop-btn-fg:#6ee7a0;
+  --loop-btn-bg:#163325;
+}
+:root[data-theme="mix"]{--sheet-bg:#FAFAFA;--sheet-ring:#2c3446;--sheet-accent:#2748e8;--sheet-sel:rgba(39,72,232,.13)}
+:root[data-theme="dark"]{--sheet-bg:#171b25;--sheet-ring:#262d3b;--sheet-accent:#7d96ff;--sheet-sel:rgba(125,150,255,.26);--loop:#34d17a;--loop-sel:rgba(52,209,122,.28)}
+*{box-sizing:border-box}
+html,body{height:100%}
+@supports (height:100dvh){ html,body{height:100dvh} }       /* en el teléfono, la barra de direcciones del navegador no tapa la parte de abajo */
+body{
+  margin:0;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  background:var(--canvas);
+  color:var(--ink);
+  font:400 14px/1.4 'Figtree',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+

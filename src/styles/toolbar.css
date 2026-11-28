@@ -1,0 +1,408 @@
+/* ---------- Barra de herramientas ---------- */
+.toolbar{
+  position:relative;
+  z-index:30;
+  flex:none;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:10px 14px;
+  min-height:var(--toolbar-h);
+  padding:10px 18px;
+  background:var(--paper);
+  border-bottom:1px solid var(--line);
+}
+.group{display:flex;align-items:center;gap:10px}
+.group.right{margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
+.divider{width:1px;height:28px;background:var(--line)}
+
+.btn{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  height:36px;
+  padding:0 13px;
+  border:1px solid var(--line);
+  border-radius:8px;
+  background:var(--paper);
+  font-weight:500;
+  white-space:nowrap;
+  cursor:pointer;
+  transition:background .12s,border-color .12s,color .12s;
+}
+.btn:hover:not(:disabled){background:var(--hover);border-color:var(--line-strong)}
+.btn[aria-pressed="true"],.btn[data-on="true"],.btn[aria-expanded="true"]:not(.split-arrow){
+  background:var(--accent-tint);
+  border-color:var(--accent);
+  color:var(--accent-strong);
+}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn svg{width:18px;height:18px;flex:none}
+#countBtn,#loopBtn,#loopModeBtn,#pitchBtn{padding:0 10px}      /* Contador, Repetir y Loop: solo el icono */
+.btn .cur{
+  max-width:130px;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  color:var(--muted);
+  font-weight:400;
+}
+.btn[aria-expanded="true"] .cur{color:inherit}
+
+.play{
+  flex:none;
+  display:grid;
+  place-items:center;
+  width:44px;
+  height:44px;
+  border:0;
+  border-radius:50%;
+  background:var(--accent-fill);
+  color:var(--on-accent);
+  cursor:pointer;
+  transition:background .12s;
+}
+.play:hover:not(:disabled){background:var(--accent-fill-hover)}
+.play:disabled{background:var(--disabled);cursor:not-allowed}
+.play svg{width:20px;height:20px}
+
+.time{
+  min-width:92px;
+  color:var(--muted);
+  font-variant-numeric:tabular-nums;
+  font-feature-settings:'tnum';
+}
+.time b{color:var(--ink);font-weight:600}
+
+.field{display:inline-flex;align-items:center;gap:8px;color:var(--muted)}
+
+/* nombre del archivo (sin extensión): ocupa el espacio libre del centro y se recorta con «…» si no cabe.
+   Si el nombre es «banda - canción», arriba va la canción (más grande) y abajo la banda o artista con el estilo de los labels (más claro) */
+.fname{
+  flex:0 1 auto;
+  min-width:80px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  font-weight:600;
+  color:var(--ink);
+}
+.fname[hidden]{display:none}
+/* bloque de la canción: portada cuadrada a la izquierda y, a su derecha, el nombre y el artista; ocupa el espacio libre del centro
+   (aunque aún no haya canción, para que el botón de reproducir no cambie de sitio al abrir una) */
+/* el bloque de la canción y, justo después, el botón de reproducir y el tiempo: el conjunto ocupa el espacio libre del centro y el nombre
+   se recorta con «…» si no cabe (el play queda siempre pegado al final del nombre) */
+.nowwrap{flex:1 1 0;min-width:0;display:flex;align-items:center;gap:14px}
+.nowwrap.has-file{min-width:calc(4px + 44px + 12px + 80px + 10px + 30px + 14px + 146px)}      /* portada + hueco + nombre mínimo + flecha + hueco + play y tiempo */
+/* la canción abierta (portada, nombre y artista) es el botón de la Biblioteca y, a su derecha, la flecha del menú Cargar archivo / Descargar tab.
+   Sin canción abierta, el mismo botón muestra el icono y la palabra «Biblioteca». */
+.split.now-split{flex:0 1 auto;min-width:0;align-items:center;gap:0}
+.now{
+  flex:0 1 auto;
+  min-width:0;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  height:52px;
+  margin:-4px 0;                       /* el fondo al pasar el mouse sobresale 4 px, pero la barra mide lo mismo que antes */
+  padding:4px 10px 4px 4px;
+  border:1px solid transparent;
+  border-radius:10px 0 0 10px;
+  background:none;
+  color:var(--ink);
+  font:inherit;
+  text-align:left;
+  cursor:pointer;
+}
+.now:hover,.now[aria-expanded="true"]{background:var(--hover)}
+.now .fname{min-width:0}
+/* sin partitura abierta: portada por defecto y, como único texto, «Abrir biblioteca» */
+.fname.is-ghost .fname-title{font-size:16px;line-height:1.25}
+/* la zona de la canción y la flecha se ven como un solo botón: al pasar el mouse por la zona se resalta también la flecha; sobre la flecha, solo ella */
+.now-split > #libMoreBtn{width:30px;height:52px;margin:-4px 0;border-color:transparent;background:none;border-radius:0 10px 10px 0;color:var(--muted)}
+.now-split > #libMoreBtn:hover:not(:disabled),.now-split > #libMoreBtn[aria-expanded="true"]{background:var(--hover);border-color:transparent;color:var(--ink);border-radius:10px}
+.now-split:has(> .now:hover) > #libMoreBtn,
+.now-split:has(> .now[aria-expanded="true"]) > #libMoreBtn{background:var(--hover);color:var(--ink);border-radius:0 10px 10px 0}
+.transport{flex:none}
+.now-cover.lib-cover{flex:none;width:44px;height:44px;border-radius:6px}
+.now-cover[hidden]{display:none}
+.fname > span{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fname > span[hidden]{display:none}
+.fname .fname-title{line-height:1.3}
+.fname.has-artist .fname-title{font-size:16px;line-height:1.25}
+.fname .fname-artist{font-size:14px;font-weight:400;line-height:1.25;color:var(--muted)}
+
+/* tempo: número editable */
+.tempo{gap:2px;padding:0 10px 0 2px}
+.tempo input{
+  width:46px;
+  height:100%;
+  padding:0;
+  border:0;
+  border-radius:7px;
+  background:transparent;
+  outline:none;
+  text-align:center;
+  font-weight:500;
+  font-variant-numeric:tabular-nums;
+}
+.tempo input::placeholder{color:var(--muted)}
+.tempo input:disabled{opacity:.45;cursor:not-allowed}
+.tempo .unit{color:var(--muted);font-size:12px;font-weight:500;letter-spacing:.03em;cursor:default;user-select:none;-webkit-user-select:none}
+.tempo[data-changed="true"] .unit{cursor:pointer}
+.tempo:focus-within{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.tempo[data-changed="true"] input{color:var(--accent-strong)}
+
+.zoom{
+  display:inline-flex;
+  align-items:center;
+  height:36px;
+  border:1px solid var(--line);
+  border-radius:8px;
+  background:var(--paper);
+}
+.step{
+  width:34px;
+  height:100%;
+  display:grid;
+  place-items:center;
+  border:0;
+  background:transparent;
+  cursor:pointer;
+  border-radius:7px;
+}
+.step:hover:not(:disabled){background:var(--hover)}
+.step:disabled{opacity:.35;cursor:not-allowed}
+.step svg{width:16px;height:16px}
+.zoom .menu{height:100%;display:flex}
+.zoom,.panel{color:var(--ink)}
+.value{
+  height:100%;
+  min-width:68px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  padding:0 8px 0 12px;
+  border:0;
+  border-radius:7px;
+  background:transparent;
+  font-weight:500;
+  font-variant-numeric:tabular-nums;
+  cursor:pointer;
+}
+.value:disabled{opacity:.35;cursor:not-allowed}
+.value:hover:not(:disabled),.value[aria-expanded="true"]{background:var(--hover)}
+.value[aria-expanded="true"]{color:var(--accent-strong)}
+.value svg{width:10px;height:10px;color:var(--muted)}
+.value svg.spd{width:16px;height:16px;margin-right:1px}      /* icono de velocidad antes del número */
+.speed[data-changed="true"] .value svg.spd{color:var(--accent-strong)}
+.zoom output{
+  min-width:48px;
+  text-align:center;
+  font-weight:500;
+  font-variant-numeric:tabular-nums;
+}
+.pitch output{cursor:default;user-select:none;-webkit-user-select:none}
+.pitch[data-changed="true"] output{color:var(--accent-strong)}
+.speed[data-changed="true"] #speedLabel{color:var(--accent-strong)}
+/* menú del Tono: el selector de siempre dentro de un panel */
+.panel.pitch-panel{width:auto;min-width:230px;padding:12px}
+.pitch-row{display:flex;align-items:center;justify-content:space-between;gap:18px}
+.pitch-note{margin:10px 2px 0;font-size:12.5px;line-height:1.35}
+
+/* Barra de progreso fina sobre el borde inferior de la toolbar */
+.seek{
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:-8px;
+  width:100%;
+  height:16px;
+  margin:0;
+  padding:0;
+  background:transparent;
+  -webkit-appearance:none;
+  appearance:none;
+  cursor:pointer;
+  --p:0%;
+}
+.seek:disabled{cursor:default}
+.seek::-webkit-slider-runnable-track{
+  height:3px;
+  background:linear-gradient(to right,var(--accent) var(--p),transparent var(--p));
+}
+.seek::-webkit-slider-thumb{
+  -webkit-appearance:none;
+  width:12px;
+  height:12px;
+  margin-top:-4.5px;
+  border-radius:50%;
+  background:var(--accent);
+  opacity:0;
+  transition:opacity .15s;
+}
+.seek:hover::-webkit-slider-thumb,.seek:focus-visible::-webkit-slider-thumb{opacity:1}
+.seek::-moz-range-track{height:3px;background:transparent}
+.seek::-moz-range-progress{height:3px;background:var(--accent)}
+.seek::-moz-range-thumb{width:12px;height:12px;border:0;border-radius:50%;background:var(--accent);opacity:0}
+.seek:hover::-moz-range-thumb,.seek:focus-visible::-moz-range-thumb{opacity:1}
+.seek:focus-visible{outline:none}
+
+/* ---------- Menú de pistas ---------- */
+.menu{position:relative}
+.panel{
+  position:absolute;
+  right:0;
+  top:calc(100% + 8px);
+  z-index:40;
+  width:min(400px,calc(100vw - 24px));
+  max-height:min(72vh,600px);
+  max-height:min(72dvh,600px);
+  overflow:auto;
+  padding:6px;
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:12px;
+  box-shadow:var(--sh-pop);
+}
+#tracksPanel{width:min(460px,calc(100vw - 24px))}
+.panel[hidden]{display:none}
+.panel ul{list-style:none;margin:0;padding:0}
+.track{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:0 6px;padding:3px 3px 8px;border-radius:9px}
+.track.is-active{background:var(--accent-tint)}
+.track-pick{
+  min-width:0;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:8px;
+  border:0;
+  border-radius:7px;
+  background:none;
+  text-align:left;
+  cursor:pointer;
+}
+.track:not(.is-active) .track-pick:hover{background:var(--hover)}
+.radio{
+  flex:none;
+  width:16px;
+  height:16px;
+  border:2px solid var(--radio);
+  border-radius:50%;
+}
+.is-active .radio{border-color:var(--accent);background:radial-gradient(circle,var(--accent) 0 3.5px,transparent 4.5px)}
+.track-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
+.track-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.track-text .track-name{flex:none}
+.track-title{display:flex;align-items:center;gap:7px;min-width:0}
+.track-title .track-name{flex:0 1 auto}
+.track-now{flex:none;display:inline-flex;align-items:center;color:var(--accent)}
+.track-now[hidden]{display:none}
+.track-now svg{width:14px;height:14px;fill:currentColor}
+.track-meta{display:flex;align-items:center;gap:6px;min-width:0;font-size:12px;line-height:1.25;font-weight:400;color:var(--muted);white-space:nowrap}
+.track-meta svg{flex:none;width:14px;height:14px}
+.track-meta span{overflow:hidden;text-overflow:ellipsis}
+.chip{
+  flex:none;
+  height:28px;
+  padding:0 10px;
+  border:1px solid var(--line);
+  border-radius:6px;
+  background:var(--paper);
+  font-size:13px;
+  cursor:pointer;
+}
+.chip:hover{border-color:var(--line-strong)}
+.chip.mute[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.chip.solo[aria-pressed="true"]{background:var(--accent-fill);border-color:var(--accent-fill);color:var(--on-accent)}
+.vol{
+  grid-column:1 / -1;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:6px 20px;
+  padding:0 8px;
+  color:var(--muted);
+}
+.vol .ctl{flex:1 1 170px;min-width:0;display:flex;align-items:center;gap:8px}
+.vol svg{flex:none;width:16px;height:16px}
+.vol input{
+  flex:1;
+  min-width:0;
+  height:20px;
+  margin:0;
+  padding:0;
+  background:transparent;
+  -webkit-appearance:none;
+  appearance:none;
+  cursor:pointer;
+  --p:100%;
+}
+.vol input::-webkit-slider-runnable-track{
+  height:4px;
+  border-radius:2px;
+  background:linear-gradient(to right,var(--accent) var(--p),var(--line-strong) var(--p));
+}
+.vol input::-webkit-slider-thumb{
+  -webkit-appearance:none;
+  width:14px;
+  height:14px;
+  margin-top:-5px;
+  box-sizing:border-box;
+  border:2px solid var(--accent);
+  border-radius:50%;
+  background:var(--paper);
+}
+.vol input::-moz-range-track{height:4px;border-radius:2px;background:var(--line-strong)}
+.vol input::-moz-range-progress{height:4px;border-radius:2px;background:var(--accent)}
+.vol input::-moz-range-thumb{width:14px;height:14px;box-sizing:border-box;border:2px solid var(--accent);border-radius:50%;background:var(--paper)}
+.vol output{
+  flex:none;
+  min-width:38px;
+  text-align:right;
+  font-size:13px;
+  font-variant-numeric:tabular-nums;
+}
+/* pan: la parte coloreada va desde el centro (0) hasta la posición */
+.vol .pan input{--lo:50%;--hi:50%}
+.vol .pan input::-webkit-slider-runnable-track{
+  background:linear-gradient(to right,var(--line-strong) var(--lo),var(--accent) var(--lo),var(--accent) var(--hi),var(--line-strong) var(--hi));
+}
+.vol .pan input::-moz-range-track{background:linear-gradient(to right,var(--line-strong) var(--lo),var(--accent) var(--lo),var(--accent) var(--hi),var(--line-strong) var(--hi))}
+.vol .pan input::-moz-range-progress{background:transparent}
+.panel-note{margin:6px 8px 4px;color:var(--muted);font-size:13px}
+.panel-note .more{display:none}
+/* «Ver detalles»: apagado, el volumen y el pan de las pistas no se ven */
+.panel-row{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 4px;padding:6px 8px 10px;border-bottom:1px solid var(--line)}
+#tracksPanel:not(.show-details) .vol{display:none}
+#tracksPanel:not(.show-details) .track{padding-bottom:3px}
+#tracksPanel.show-details .panel-note .more{display:inline}
+
+/* ---------- Lista de velocidad ---------- */
+.panel.zoom-panel{max-height:min(264px,60dvh);min-width:112px}
+.panel.speed-panel{
+  right:auto;
+  left:50%;
+  top:calc(100% + 9px);
+  transform:translateX(-50%);
+  width:auto;
+  min-width:120px;
+  padding:6px;
+}
+.opt{
+  display:block;
+  width:100%;
+  height:32px;
+  padding:0 12px;
+  border:0;
+  border-radius:7px;
+  background:none;
+  font-weight:500;
+  font-variant-numeric:tabular-nums;
+  text-align:left;
+  cursor:pointer;
+}
+.opt:hover:not(:disabled){background:var(--hover)}
+.opt:disabled{opacity:.35;cursor:not-allowed}
+.opt[aria-checked="true"]{background:var(--accent-tint);color:var(--accent-strong)}
+

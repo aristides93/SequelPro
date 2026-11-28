@@ -1,0 +1,326 @@
+/* ---------- Diapasón ---------- */
+/* Todas las medidas salen de la imagen de referencia (1986 × 270 px): en horizontal se usan porcentajes
+   y en vertical la unidad --u, así que los círculos y el indicador nunca se deforman. */
+.fretboard{
+  flex:none;
+  position:relative;
+  z-index:0;
+  padding:12px 0 16px;
+  background:var(--canvas);
+  box-shadow:0 -1px 0 var(--line);
+}
+/* afinación a la izquierda del diapasón: cada nota a la altura de su cuerda (arriba la 1.ª, la más aguda) y, a su izquierda, el nombre de la afinación
+   girado para leerse de lado (de abajo hacia arriba). Va en el margen izquierdo de la barra, pegado a la tarjeta. */
+.fret-tuning{
+  --u:calc(var(--bh6) / 270);
+  position:absolute;
+  z-index:1;
+  top:calc(12px + var(--sc-title-h));
+  left:calc(var(--sheet-x, max(20px, calc((100% - 1240px) / 2))) - var(--ft-w, 50px) - 6px);
+  width:var(--ft-w, 50px);
+  height:var(--bh);
+  pointer-events:none;
+  user-select:none;
+  -webkit-user-select:none;
+}
+html[data-board-pos="top"] .fret-tuning{top:calc(16px + var(--sc-title-h))}
+/* nombre de la escala (por ejemplo «D Mixolidia») centrado sobre el diapasón; solo con Escalas activo */
+.scale-title{
+  display:none;
+  margin-left:var(--sheet-x, max(20px, calc((100% - 1240px) / 2)));
+  width:var(--sheet-w, min(1240px, calc(100% - 40px)));
+  height:20px;
+  margin-bottom:6px;
+  line-height:20px;
+  text-align:center;
+  font-size:14px;
+  font-weight:600;
+  color:var(--ink);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  pointer-events:none;
+  user-select:none;
+  -webkit-user-select:none;
+}
+html[data-scale-view="on"] .scale-title{display:block}
+.fret-tuning[hidden]{display:none}
+@media (max-width:760px){
+  .fret-tuning{--ft-w:34px}
+  .ft-name{width:15px;line-height:15px;font-size:11px}
+  .ft-notes{left:17px}
+  .ft-note{font-size:11px}
+}
+.ft-name{
+  position:absolute;
+  left:0;
+  top:0;
+  width:18px;
+  height:100%;
+  writing-mode:vertical-rl;
+  transform:rotate(180deg);
+  text-align:center;
+  line-height:18px;
+  font-size:13px;
+  font-weight:600;
+  color:var(--ink);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.ft-notes{position:absolute;left:22px;right:0;top:0;bottom:0}
+.ft-note{
+  position:absolute;
+  right:0;
+  transform:translateY(-50%);
+  font-size:13px;
+  line-height:1;
+  font-weight:500;
+  color:var(--muted);
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+}
+/* la tarjeta oscura se alinea con la hoja de la partitura: mismo ancho y misma posición */
+.fretboard-card,.ithumb{
+  /* apariencia "Dark" (la de siempre) */
+  --fb-bg:#191411;
+  --fb-wire:#A3916F;            /* traste (metal) */
+  --fb-wire-lt:#F5E1BA;         /* franja de luz del traste */
+  --fb-dot:#DCD3C3;
+  --fb-nut:#DCD3C3;
+  --fb-nut-shadow:#C2B8A6;
+  --fb-nut-sh:.72;              /* opacidad del negro a la derecha de la cejuela */
+  --fb-str:#96A0A3;             /* color de las cuerdas */
+  --fb-sh-thick:.48;            /* opacidad (negro) de la sombra de las cuerdas gruesas */
+  --fb-sh-thin:.72;             /* ídem, cuerdas delgadas */
+}
+.fretboard-card{
+  --u:calc(var(--bh6) / 270);
+  position:relative;
+  margin-left:var(--sheet-x, max(20px, calc((100% - 1240px) / 2)));
+  width:var(--sheet-w, min(1240px, calc(100% - 40px)));
+  background:var(--fb-bg);
+  border-radius:6px;
+  box-shadow:0 0 0 1px var(--line),var(--sh-card);
+  overflow-x:auto;
+  overflow-y:hidden;
+}
+.board{position:relative;height:var(--bh);min-width:940px;overflow:hidden}
+.board > *,.wire,.inl,.str,.mk{position:absolute}
+.board > div:not(.nut){inset:0}      /* capas que ocupan todo el diapasón: los % y la unidad --u se miden contra él */
+.nut{left:0;top:0;bottom:0;width:calc(var(--u) * 32);background:linear-gradient(to right,var(--fb-nut-shadow) 50%,var(--fb-nut) 50%)}
+.nut::after{content:'';position:absolute;left:100%;top:0;bottom:0;width:calc(var(--u) * 5);background:rgba(0,0,0,var(--fb-nut-sh, .4))}      /* a la derecha de la cejuela: negro al 40 % (72 % en Oscuro) */
+/* Traste: 7u de ancho con dos colores sólidos de la apariencia: la luz (3u a la izquierda) y el color del traste (el resto).
+   snapBoard() deja --fw y --fl en píxeles enteros del dispositivo y coloca cada traste en un píxel entero, para que todos midan exactamente lo mismo. */
+.wire{top:0;bottom:0;width:var(--fw, calc(var(--u) * 7));background:linear-gradient(to right,var(--fb-wire-lt) var(--fl, calc(var(--u) * 3)),var(--fb-wire) var(--fl, calc(var(--u) * 3)))}
+.inl{background:var(--fb-dot)}
+/* figuras de las incrustaciones (medidas en la imagen de referencia, 1986 × 270 px; el color es el de la apariencia activa) */
+.inl-dot{width:calc(var(--u) * 24);height:calc(var(--u) * 24);border-radius:50%}
+.inl-diamond{width:calc(var(--u) * 24);height:calc(var(--u) * 24);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.inl-ring{box-sizing:border-box;width:calc(var(--u) * 24);height:calc(var(--u) * 24);border-radius:50%;border:calc(var(--u) * 4) solid var(--fb-dot);background:none}
+.inl-trap{clip-path:polygon(0% 0%,10.17% 1.61%,20% 3.07%,29.5% 4.4%,38.67% 5.58%,47.5% 6.63%,56% 7.54%,64.17% 8.31%,72% 8.94%,79.5% 9.42%,86.67% 9.77%,93.5% 9.98%,100% 10.05%,100% 89.95%,93.5% 90.02%,86.67% 90.23%,79.5% 90.58%,72% 91.06%,64.17% 91.69%,56% 92.46%,47.5% 93.37%,38.67% 94.42%,29.5% 95.6%,20% 96.93%,10.17% 98.39%,0% 100%)}
+.inl-tri{clip-path:polygon(0 100%,100% 100%,100% 0)}
+/* Cuerdas (medidas en la imagen de referencia; 1u = una unidad de ella). El color de la cuerda y la opacidad de sus sombras dependen de la apariencia del diapasón.
+   Sombra: negro (--fb-sh-thick / --fb-sh-thin), hacia abajo y 2u de desenfoque. Delgada (3u): luz blanca al 64 % en la 1u superior.
+   Gruesa (7u): patrón que se repite cada 5u (rectángulo blanco al 48 % de 1u y, a su derecha, uno negro al 20 % de 1u),
+   luz blanca al 64 % en las 2u superiores y sombra negra al 40 % en las 2u inferiores, por encima del patrón.
+   snapBoard() fija en píxeles enteros del dispositivo el alto de cada cuerda y de sus capas (--tl, --kl, --kd), para que todas las cuerdas
+   del mismo tipo midan exactamente lo mismo. */
+.str{left:0;right:0;background-color:var(--fb-str)}
+.str.thin{
+  background-image:linear-gradient(to bottom,rgba(255,255,255,.64) var(--tl, calc(var(--u) * 1)),transparent var(--tl, calc(var(--u) * 1)));
+  box-shadow:0 calc(var(--u) * 2) calc(var(--u) * 2) rgba(0,0,0,var(--fb-sh-thin));
+}
+.str.thick{
+  box-shadow:0 calc(var(--u) * 3) calc(var(--u) * 2) rgba(0,0,0,var(--fb-sh-thick));
+  background-image:
+    linear-gradient(to bottom,rgba(255,255,255,.64) var(--kl, calc(var(--u) * 2)),transparent var(--kl, calc(var(--u) * 2)),transparent calc(100% - var(--kd, calc(var(--u) * 2))),rgba(0,0,0,.4) calc(100% - var(--kd, calc(var(--u) * 2)))),
+    /* patrón: rectángulo blanco, rectángulo negro, espacio; --pw (ancho de cada rectángulo) y --pp (periodo) los deja snapBoard() en píxeles enteros */
+    repeating-linear-gradient(to right,rgba(255,255,255,.48) 0,rgba(255,255,255,.48) var(--pw, calc(var(--u) * 1)),rgba(0,0,0,.2) var(--pw, calc(var(--u) * 1)),rgba(0,0,0,.2) calc(var(--pw, calc(var(--u) * 1)) * 2),transparent calc(var(--pw, calc(var(--u) * 1)) * 2),transparent var(--pp, calc(var(--u) * 5)));
+}
+/* apariencia "Amarillo" */
+html[data-board-theme="yellow"] .fretboard-card,
+html[data-board-theme="yellow"] .ithumb{
+  --fb-bg:#E7B44E;
+  --fb-wire:#666666;
+  --fb-wire-lt:#C6C6C6;
+  --fb-dot:#2E1B0A;
+  --fb-nut:#F4F5DE;
+  --fb-nut-shadow:#DEDFBD;
+  --fb-nut-sh:.4;
+  --fb-str:#BFBFBF;
+  --fb-sh-thick:.32;
+  --fb-sh-thin:.56;
+}
+/* apariencia "Claro" */
+html[data-board-theme="light"] .fretboard-card,
+html[data-board-theme="light"] .ithumb{
+  --fb-bg:#D6C6AA;
+  --fb-wire:#7A7A7A;
+  --fb-wire-lt:#B8B8B8;
+  --fb-dot:#29241F;
+  --fb-nut:#F4F5DE;
+  --fb-nut-shadow:#DEDFBD;
+  --fb-nut-sh:.4;
+  --fb-str:#BFBFBF;
+  --fb-sh-thick:.4;
+  --fb-sh-thin:.56;
+}
+/* apariencia "Café" */
+html[data-board-theme="brown"] .fretboard-card,
+html[data-board-theme="brown"] .ithumb{
+  --fb-bg:#906E51;
+  --fb-wire:#666666;
+  --fb-wire-lt:#C6C6C6;
+  --fb-dot:#382818;
+  --fb-nut:#F4F5DE;
+  --fb-nut-shadow:#DEDFBD;
+  --fb-nut-sh:.4;
+  --fb-str:#BFBFBF;
+  --fb-sh-thick:.32;
+  --fb-sh-thin:.56;
+}
+/* diapasón arriba: justo después de la barra de herramientas (por defecto va abajo) */
+html[data-board-pos="top"] .fretboard{order:1;padding:16px 0 12px;box-shadow:0 1px 0 var(--line)}
+html[data-board-pos="top"] .stage{order:2}
+html[data-board-pos="top"] .pill{bottom:24px}
+/* diapasón oculto: la partitura ocupa ese espacio y el aviso baja */
+html[data-board="off"] .fretboard{display:none}
+html[data-board="off"] .pill{bottom:24px}
+.mk{
+  display:grid;
+  place-items:center;
+  width:calc(var(--u) * 38);
+  height:calc(var(--u) * 38);
+  border-radius:calc(var(--u) * 4);
+  background:var(--mk-bg);
+  color:var(--mk-fg);
+  font-weight:700;
+  font-size:calc(var(--u) * 20);
+  line-height:1;
+  pointer-events:none;
+  user-select:none;
+  -webkit-user-select:none;
+}
+/* notas del resto del compás activo: colores invertidos (fondo blanco, texto del color elegido) */
+.mk.alt{background:var(--mk-alt-bg);color:var(--mk-alt-fg)}
+html[data-note-color="yellow"]{--mk-bg:#F5D60A;--mk-fg:#292500;--mk-alt-bg:#ffffff;--mk-alt-fg:#AB8804}
+html[data-note-color="green"]{--mk-bg:#23AD48;--mk-fg:#ffffff;--mk-alt-bg:#ffffff;--mk-alt-fg:#23AD48}
+html[data-note-color="blue"]{--mk-bg:#1C64EA;--mk-fg:#ffffff;--mk-alt-bg:#ffffff;--mk-alt-fg:#1C64EA}
+html[data-note-color="pink"]{--mk-bg:#E31CEA;--mk-fg:#ffffff;--mk-alt-bg:#ffffff;--mk-alt-fg:#E31CEA}
+.board-note{
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  margin:0;
+  padding:8px 14px;
+  border-radius:8px;
+  background:rgba(25,20,17,.88);
+  color:#DCD3C3;
+  font-size:14px;
+  white-space:nowrap;
+  pointer-events:none;
+}
+.board-note[hidden]{display:none}
+
+/* ---------- Escalas ---------- */
+/* notas de la escala sobre el diapasón: círculos blancos con el nombre de la nota; la raíz va oscura con un anillo blanco. Las notas de la partitura (cuadrados) quedan encima */
+#boardScale{pointer-events:none}
+.sc{
+  position:absolute;
+  display:grid;
+  place-items:center;
+  width:calc(var(--u) * 30);
+  height:calc(var(--u) * 30);
+  border-radius:50%;
+  background:var(--mk-alt-bg);
+  color:var(--mk-alt-fg);
+  font-weight:700;
+  font-size:calc(var(--u) * 16);
+  line-height:1;
+  box-shadow:0 0 0 calc(var(--u) * 1.5) rgba(0,0,0,.28);
+  pointer-events:none;
+  user-select:none;
+  -webkit-user-select:none;
+}
+.sc.root{background:var(--mk-bg);color:var(--mk-fg);box-shadow:0 0 0 calc(var(--u) * 2.5) #fff,0 0 0 calc(var(--u) * 4.5) rgba(0,0,0,.32)}
+/* con Escalas activo el diapasón enseña la escala: las notas activas de la partitura y las del compás no se dibujan */
+html[data-scale-view="on"] #markers{display:none}
+.fretboard-card{touch-action:manipulation;-webkit-user-select:none;user-select:none}      /* el doble toque abre Escalas (no hace zoom) */
+.panel.scales-panel{
+  position:fixed;
+  right:auto;
+  top:auto;
+  width:min(408px,calc(100vw - 24px));
+  max-height:calc(100vh - 24px);
+  max-height:calc(100dvh - 24px);
+  overflow:auto;
+  padding:6px 8px 8px;
+}
+.scales-panel .ramp-head{margin-bottom:4px;padding:6px 6px 10px}
+#scaleSwitch[aria-checked="true"]{background:var(--accent-fill)}
+#scalesPanel[data-scale="off"] .ramp-label,
+#scalesPanel[data-scale="off"] .sc-keys,
+#scalesPanel[data-scale="off"] .sc-field{opacity:.42}
+/* Tonalidad: una hilera con las 12 notas; la elegida queda «prendida» */
+.sc-keyrow{padding:5px 6px 7px}
+.sc-keyrow .ramp-label{display:block;margin:0 0 6px}
+.sc-keys{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2px;transition:opacity .15s}
+.sc-key{
+  height:36px;
+  min-width:0;
+  padding:0;
+  border:1px solid var(--line);
+  border-radius:7px;
+  background:var(--paper);
+  color:var(--ink);
+  font:inherit;
+  font-size:13px;
+  font-weight:600;
+  line-height:1;
+  text-align:center;
+  cursor:pointer;
+  transition:background .12s,border-color .12s,color .12s,box-shadow .12s;
+}
+.sc-key:hover{background:var(--hover);border-color:var(--line-strong)}
+@media (max-width:359px){.sc-key{font-size:12px}}
+.sc-key:focus-visible{outline:2px solid var(--accent);outline-offset:1px;position:relative;z-index:1}
+.sc-key[aria-checked="true"],.sc-key[aria-checked="true"]:hover{background:var(--accent-fill);border-color:var(--accent-fill);color:#fff;box-shadow:0 1px 4px rgba(10,14,24,.28)}
+.sc-field{position:relative;flex:none;transition:opacity .15s}
+.sc-select{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  width:196px;
+  height:36px;
+  padding:0 30px 0 12px;
+  border:1px solid var(--line);
+  border-radius:8px;
+  background:var(--paper);
+  color:var(--ink);
+  font:inherit;
+  font-weight:500;
+  text-align:left;
+  cursor:pointer;
+  -webkit-appearance:none;
+  appearance:none;
+  transition:background .12s,border-color .12s;
+}
+.sc-select:hover{background:var(--hover);border-color:var(--line-strong)}
+.sc-select:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.sc-combo[aria-expanded="true"]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.sc-combo > span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sc-chev{position:absolute;right:11px;top:50%;width:10px;height:10px;margin-top:-5px;color:var(--muted);pointer-events:none}
+.sc-pop{margin:6px 0 0;padding:6px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+.sc-search{margin:0 0 6px}
+.sc-search input{height:36px}
+.sc-list{position:relative;max-height:min(228px,34vh);max-height:min(228px,34dvh);overflow:auto;overscroll-behavior:contain}
+.sc-opt{height:34px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sc-opt[aria-selected="true"]{background:var(--accent-tint);color:var(--accent-strong)}
+.sc-opt.is-hi:not([aria-selected="true"]){background:var(--hover)}
+.sc-opt.is-hi{box-shadow:inset 0 0 0 1px var(--line-strong)}
+.sc-opt[hidden]{display:none}
+.sc-empty{margin:0;padding:10px 8px;color:var(--muted);font-size:14px;text-align:center}
+.sc-empty[hidden]{display:none}
+
